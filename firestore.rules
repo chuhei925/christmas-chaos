@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{roomId} {
+      // Party prototype: signed-in players can read/write the shared game state.
+      allow read, write: if request.auth != null;
+
+      // Each player's Secret Mission is stored separately.
+      match /privateMissions/{playerId} {
+        allow read: if request.auth != null && request.auth.uid == playerId;
+        allow create: if request.auth != null
+          && get(/databases/$(database)/documents/rooms/$(roomId)).data.hostUid == request.auth.uid;
+        allow update: if request.auth != null && request.auth.uid == playerId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']);
+        allow delete: if request.auth != null
+          && get(/databases/$(database)/documents/rooms/$(roomId)).data.hostUid == request.auth.uid;
+      }
+    }
+  }
+}

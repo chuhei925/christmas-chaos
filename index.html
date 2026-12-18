@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251f">
+<title>Christmas Chaos — 聖誕大亂鬥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Noto+Sans+HK:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1d19;--panel:#142b24;--panel2:#1c382e;--red:#ed5757;--gold:#f7c85d;--green:#55c58b;--cream:#fff6df;--muted:#afc2b8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1c4032 0,#0c1d19 58%);color:var(--cream);font-family:"Nunito","Noto Sans HK",sans-serif;min-height:100vh}
+button,input{font:inherit}button{border:0;cursor:pointer;font-weight:900;border-radius:14px;padding:13px 18px;background:var(--gold);color:#33240a;box-shadow:0 4px 0 #b98a2f;transition:.12s}button:active{transform:translateY(3px);box-shadow:0 1px 0 #b98a2f}button.secondary{background:#29483b;color:var(--cream);box-shadow:0 4px 0 #142b24}button.red{background:var(--red);color:white;box-shadow:0 4px 0 #9d3030}button.green{background:var(--green);color:#082417;box-shadow:0 4px 0 #238357}button:disabled{opacity:.45;cursor:not-allowed}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #426455;background:#0d211a;color:white;outline:none}input:focus{border-color:var(--gold)}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:1000;letter-spacing:1px;color:var(--gold)}.tag{font-size:12px;color:var(--muted);border:1px solid #3b5b4d;padding:6px 10px;border-radius:30px}
+.hero{text-align:center;padding:24px 8px 20px}.hero .emoji{font-size:46px}.hero h1{font-size:clamp(34px,8vw,64px);line-height:.98;margin:10px 0;color:var(--gold);text-shadow:0 4px #854d21}.hero p{color:var(--muted);margin:12px 0}
+.card{background:linear-gradient(145deg,rgba(28,56,46,.96),rgba(17,39,31,.96));border:1px solid #355747;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 14px 35px #0003}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game{padding:16px;text-align:left;min-height:124px;background:#203e32;color:var(--cream);box-shadow:none;border:1px solid #456b58}.game b{display:block;font-size:18px;margin:6px 0}.game small{color:var(--muted);font-weight:600}.game span{font-size:27px}
+h2{margin:0 0 12px;font-size:23px}h3{margin:0 0 10px}.muted{color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none!important}.center{text-align:center}.big{font-size:clamp(28px,7vw,48px);font-weight:1000;color:var(--gold);word-break:break-word}.code{font-size:36px;letter-spacing:7px;color:var(--gold);font-weight:1000}.players{display:flex;flex-wrap:wrap;gap:8px}.pill{background:#29483b;padding:8px 12px;border-radius:30px;font-size:13px}.scoreline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #345344}.scoreline:last-child{border:0}.notice{background:#493a1c;color:#ffe5a1;padding:12px;border-radius:12px;font-size:13px}.danger{color:#ff9696}.success{color:#8de7b5}.wheel{width:min(70vw,280px);height:min(70vw,280px);border-radius:50%;margin:18px auto;background:conic-gradient(#e95757 0 45deg,#f7c85d 45deg 90deg,#328d65 90deg 135deg,#4279a4 135deg 180deg,#e95757 180deg 225deg,#f7c85d 225deg 270deg,#328d65 270deg 315deg,#4279a4 315deg);border:9px solid #fff2d4;box-shadow:0 0 0 6px #8a5b27,0 12px 25px #0007;display:grid;place-items:center;position:relative}.wheel:after{content:"🎁";font-size:62px;background:#10251f;border:5px solid var(--gold);width:94px;height:94px;border-radius:50%;display:grid;place-items:center}.wheel.spin{animation:spin 2.8s cubic-bezier(.12,.75,.16,1)}@keyframes spin{to{transform:rotate(1800deg)}}
+.reaction{height:190px;width:100%;font-size:27px;border-radius:20px;background:#a93232;color:white;box-shadow:0 7px 0 #6d2020}.reaction.ready{background:#b88a25;box-shadow:0 7px 0 #765719}.reaction.go{background:#39b978;color:#092417;box-shadow:0 7px 0 #1c7548}.answer{display:block;width:100%;margin:8px 0;background:#29483b;color:white;box-shadow:none;text-align:left}.answer.selected{outline:3px solid var(--gold)}.footer{text-align:center;color:#78988a;font-size:12px;margin-top:25px}
+@media(max-width:560px){.wrap{padding:14px 12px 35px}.card{padding:16px}.grid{gap:8px}.game{padding:13px;min-height:115px}.top{margin-bottom:10px}.code{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">🎄 CHRISTMAS CHAOS</div><div class="tag" id="connection">尚未連線</div></div>
+ <section id="home">
+  <div class="hero"><div class="emoji">🎅🏻🎁❄️</div><h1>LET THE<br>CHAOS BEGIN!</h1><p>一個派對 · 一班朋友 · 零尊嚴</p></div>
+  <div class="card">
+   <h2>🎮 加入派對</h2><label class="muted">你的暱稱</label><input id="nickname" maxlength="16" placeholder="例如：聖誕老人個仔" style="margin:7px 0 12px">
+   <label class="muted">房間代碼</label><input id="roomInput" maxlength="6" placeholder="輸入主持人提供的 6 位代碼" style="margin:7px 0 12px;text-transform:uppercase">
+   <button class="green" style="width:100%" onclick="joinRoom()">加入遊戲 🚀</button>
+   <div style="height:15px"></div><div class="notice">主持人請先建立房間，再將 QR Code 或房間代碼分享給大家。</div>
+  </div>
+  <div class="card center"><h2>👑 主持人入口</h2><p class="muted">建立新房間並控制整晚遊戲</p><button onclick="createRoom()">建立派對房間</button></div>
+ </section>
+
+ <section id="lobby" class="hidden">
+  <div class="hero"><div class="emoji">🎄</div><h1 style="font-size:42px">PARTY LOBBY</h1><p>掃描 QR Code 或輸入代碼加入</p><div class="code" id="roomCode">------</div><div id="qr" style="display:inline-block;background:white;padding:10px;border-radius:12px;margin:10px"></div></div>
+  <div class="card"><div class="row"><h2>👥 玩家名單</h2><span class="tag" id="playerCount">0 / 20</span></div><div class="players" id="playerList"></div><p class="muted" id="hostLabel"></p><div id="hostControls" class="hidden"><button class="green" style="width:100%;margin-top:15px" onclick="startParty()">開始聖誕大亂鬥！</button></div></div>
+  <div class="card center"><div id="waitingText" class="muted">等待主持人開始遊戲…</div><button class="secondary" onclick="leaveRoom()">離開房間</button></div>
+ </section>
+
+ <section id="gameScreen" class="hidden">
+  <div class="row" style="margin:12px 0"><span class="tag" id="roundLabel">遊戲進行中</span><span class="tag" id="myScore">我的分數：0</span></div>
+  <div class="card" id="gameContent"></div>
+  <div class="card"><div class="row"><h2>🏆 即時排行榜</h2><span class="muted" id="rankCount"></span></div><div id="leaderboard"></div></div>
+  <div class="center" id="adminNext" style="margin-top:12px"></div>
+ </section>
+ <div class="footer">Made for Christmas Party · Play fair, laugh hard ✨</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const missions=[
+"同一個人擊掌 3 次，但每次都要扮第一次見面。","成功令另一位玩家講出「Merry Christmas」。",
+"在 2 分鐘內令 2 個人同你自拍。","偷偷將「我好凍」講 3 次。","令某人自願講一個冷笑話。",
+"同人講：「你今日個聖誕氣氛好濃。」至少 2 次。","成功令一個人做出雪人姿勢。","用播報新聞的語氣講一句普通說話。",
+"令一位玩家幫你拎一樣物件。","同 3 個人講「我有個秘密想話你知」，但唔講秘密。",
+"令另一個人唱出一句聖誕歌。","全程用超有禮貌語氣同一個人講嘢 1 分鐘。",
+"令一個人同你碰杯（飲品不限）。","扮打電話，講：「計劃成功，收到。」",
+"令兩個人同時望向天花板。","成功令一個人講出自己最怕的食物。",
+"向一個人認真介紹一件不存在的聖誕產品。","同一個人講 3 次「你明唔明我意思？」",
+"令一位玩家同你做一個同步動作。","成功令一個人講出「邊個？」"
+];
+const wheelTasks=["講一個最尷尬經歷","扮聖誕老人行 catwalk","用屁股寫英文字母","唱 10 秒聖誕歌","模仿左手邊的人","同全場講一句土味情話","做 5 下深蹲","講一個冷笑話","用播音腔介紹自己","接受全場指定 pose"];
+const quiz=[
+{q:"聖誕老人傳統上有幾多隻馴鹿？（不計 Rudolph）",a:["6 隻","8 隻","9 隻","12 隻"],c:1},
+{q:"以下邊首係經典聖誕歌？",a:["Last Christmas","Summer","Baby Shark","APT."],c:0},
+{q:"聖誕老人通常住喺邊？",a:["北極","南極","冰島市中心","日本"],c:0},
+{q:"聖誕樹頂通常放咩？",a:["菠蘿","星星","拖鞋","雞髀"],c:1},
+{q:"交換禮物最怕收到咩？",a:["自己送出去嗰份","現金","零食","旅行券"],c:0}
+];
+let app,db,auth,uid=null,roomId=null,roomData=null,isHost=false,unsub=null,missionUnsub=null,privateMission=null,localMode=false,myAnswer=null,reactTimer=null,reactStart=0;
+const cfg=window.FIREBASE_CONFIG;
+function show(id){["home","lobby","gameScreen"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function status(t){$("connection").textContent=t}
+async function init(){
+ if(cfg&&cfg.apiKey&&cfg.projectId&&!String(cfg.apiKey).startsWith("YOUR_")&&!String(cfg.projectId).startsWith("YOUR_")){try{app=firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();await auth.signInAnonymously();uid=auth.currentUser.uid;status("Firebase 已連線")}catch(e){status("Firebase 連線失敗");console.error(e)}}else{localMode=true;uid="local-"+Math.random().toString(36).slice(2);status("示範模式 · 未連接 Firebase")}
+ const params=new URLSearchParams(location.search);if(params.get("room"))$("roomInput").value=params.get("room").toUpperCase();
+}
+function genCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+async function createRoom(){
+ const nick=$("nickname").value.trim()||"主持人";
+ if(localMode){roomId=genCode();isHost=true;roomData={hostUid:uid,players:{[uid]:{name:nick,score:0}},game:{status:"lobby",type:"",round:0}};renderRoom();return}
+ roomId=genCode();isHost=true;
+ const data={hostUid:uid,createdAt:firebase.firestore.FieldValue.serverTimestamp(),players:{[uid]:{name:nick,score:0,joinedAt:Date.now()}},game:{status:"lobby",type:"",round:0,task:null,startedAt:null,answers:{},completed:{}}};
+ try{await db.collection("rooms").doc(roomId).set(data);subscribeRoom();}catch(e){alert("建立房間失敗："+e.message)}
+}
+async function joinRoom(){
+ const nick=$("nickname").value.trim();const code=$("roomInput").value.trim().toUpperCase();
+ if(!nick){alert("請先輸入暱稱！");return}if(!code){alert("請輸入房間代碼！");return}
+ roomId=code;isHost=false;
+ if(localMode){alert("目前是示範模式。請先設定 Firebase，才可跨手機加入同一房間。");return}
+ const ref=db.collection("rooms").doc(roomId);
+ try{await db.runTransaction(async tx=>{const snap=await tx.get(ref);if(!snap.exists)throw Error("找不到房間");const d=snap.data();if(Object.keys(d.players||{}).length>=20&&!d.players[uid])throw Error("房間已滿（最多 20 人）");if(d.game?.status==="finished")throw Error("遊戲已結束");tx.update(ref,{["players."+uid]:{name:nick,score:0,joinedAt:Date.now()}})});subscribeRoom()}catch(e){alert(e.message)}
+}
+function subscribeRoom(){
+ if(unsub)unsub();
+ unsub=db.collection("rooms").doc(roomId).onSnapshot(s=>{if(!s.exists){alert("房間已不存在");show("home");return}roomData=s.data();isHost=roomData.hostUid===uid;renderRoom()});
+}
+function renderRoom(){
+ if(!roomData)return;
+ $("roomCode").textContent=roomId;$("playerCount").textContent=Object.keys(roomData.players||{}).length+" / 20";
+ $("playerList").innerHTML=Object.entries(roomData.players||{}).map(([id,p])=>`<span class="pill">${esc(p.name)} ${id===roomData.hostUid?"👑":""}</span>`).join("");
+ $("hostLabel").textContent=isHost?"你是主持人，可以開始遊戲。":"已加入派對，等待主持人開始。";
+ $("hostControls").classList.toggle("hidden",!isHost);
+ $("waitingText").textContent=isHost?"準備好就按開始！":"等待主持人開始遊戲…";
+ $("qr").innerHTML="";if(window.QRCode)new QRCode($("qr"),{text:location.origin+location.pathname+"?room="+roomId,width:150,height:150});
+ if(roomData.game?.status==="lobby")show("lobby");else show("gameScreen");
+ if(roomData.game?.status!=="lobby")renderGame();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function patch(obj){if(localMode){Object.assign(roomData,obj);renderRoom();return}await db.collection("rooms").doc(roomId).update(obj)}
+async function startParty(){await startGame("wheel")}
+async function startGame(type){
+ if(!isHost)return;const game={status:"playing",type,round:(roomData.game?.round||0)+1,task:null,startedAt:null,answers:{},completed:{}};
+ if(type==="mission"){
+   game.completed={};
+   if(!localMode){const batch=db.batch(),ref=db.collection("rooms").doc(roomId);const entries=Object.keys(roomData.players||{});const shuffled=[...missions].sort(()=>Math.random()-.5);entries.forEach((id,i)=>batch.set(ref.collection("privateMissions").doc(id),{mission:shuffled[i%shuffled.length],done:false}));await batch.commit();}
+   else {privateMission={mission:missions[Math.floor(Math.random()*missions.length)],done:false};}
+ }
+ if(type==="quiz"){game.task=quiz[Math.floor(Math.random()*quiz.length)];}
+ if(type==="reaction"){game.startedAt=null}
+ await patch({game});
+}
+function renderGame(){
+ const g=roomData.game||{},p=roomData.players||{},me=p[uid]||{score:0};
+ $("myScore").textContent="我的分數："+(me.score||0);$("roundLabel").textContent="ROUND "+(g.round||1)+" · "+({wheel:"命運轉盤",mission:"Secret Mission",reaction:"反應大考驗",battle:"聖誕大亂鬥"}[g.type]||"遊戲");
+ $("rankCount").textContent=Object.keys(p).length+" 位玩家";
+ $("leaderboard").innerHTML=Object.entries(p).sort((a,b)=>(b[1].score||0)-(a[1].score||0)).map(([id,x],i)=>`<div class="scoreline"><span>${["🥇","🥈","🥉"][i]||"🎄"} ${esc(x.name)}</span><b>${x.score||0} 分</b></div>`).join("");
+ $("adminNext").innerHTML=isHost?`<button class="secondary" onclick="nextGame()">下一款遊戲 ➜</button> <button class="red" onclick="finishGame()">結束派對</button>`:"";
+ const c=$("gameContent");
+ if(g.type==="wheel")c.innerHTML=wheelHTML(g);
+ if(g.type==="mission")c.innerHTML=missionHTML(g);
+ if(g.type==="reaction")c.innerHTML=reactionHTML(g);
+ if(g.type==="battle")c.innerHTML=battleHTML(g);
+}
+function wheelHTML(g){return `<div class="center"><div class="big">🎡 命運轉盤</div><p class="muted">轉出今日最黑仔／最幸運的人！</p><div class="wheel" id="wheel"></div><div class="big" id="wheelResult">${g.task?esc(g.task):"命運等待揭曉…"}</div>${isHost?'<button onclick="spinWheel()">轉！轉！轉！</button>':''}</div>`}
+async function spinWheel(){
+ const ids=Object.keys(roomData.players),chosen=ids[Math.floor(Math.random()*ids.length)],p=roomData.players[chosen],task=wheelTasks[Math.floor(Math.random()*wheelTasks.length)];
+ const el=$("wheel");if(el){el.classList.remove("spin");void el.offsetWidth;el.classList.add("spin")}
+ await patch({"game.task":p.name+"："+task,"game.completed":{[chosen]:{task,done:false}}});
+}
+function missionHTML(g){const m=privateMission;return `<div class="center"><div class="big">🕵️ SECRET MISSION</div><p class="muted">呢個任務只有你睇到。唔好俾人發現！</p><div class="card"><div style="font-size:42px">🤫</div><h2>${m?esc(m.mission):"等待主持人派發任務…"}</h2><p class="muted">${m?.done?"任務已完成！":"完成後按下面按鈕通知主持人。"}</p></div>${m&&!m.done?'<button class="green" onclick="completeMission()">我完成咗！+30 分</button>':''}</div>`}
+async function completeMission(){if(!privateMission||privateMission.done)return;if(localMode){privateMission.done=true;renderGame()}else{await db.collection("rooms").doc(roomId).collection("privateMissions").doc(uid).update({done:true})}await addScore(uid,30)}
+function reactionHTML(g){const started=!!g.startedAt&&Date.now()>=g.startedAt;const counting=!!g.startedAt&&Date.now()<g.startedAt;const mine=g.answers?.[uid];let label=mine!=null?`你嘅反應時間：${mine} ms`:counting?"🟡 準備…":started?"🟢 按掣！而家！":"等主持人開始…";return `<div class="center"><div class="big">⚡ 反應大考驗</div><p class="muted">見到綠色先好按！太早按會犯規。</p><button class="reaction ${started?"go":"ready"}" ${!started||mine!=null?"disabled":""} onclick="reactionTap()">${label}</button><p class="muted">${Object.keys(g.answers||{}).length} 人已完成</p>${isHost?'<button onclick="startReaction()">開始倒數</button>':''}</div>`}
+async function startReaction(){await patch({"game.startedAt":Date.now()+2500,"game.answers":{}});setTimeout(async()=>{if(roomData?.game?.type==="reaction"&&roomData.game.startedAt)await patch({"game.startedAt":Date.now()})},2500)}
+async function reactionTap(){const g=roomData.game;if(!g.startedAt||Date.now()<g.startedAt){alert("太心急啦！等綠燈先！");return}if(g.answers?.[uid]!=null)return;const ms=Math.max(1,Date.now()-g.startedAt);const answers={...(g.answers||{}),[uid]:ms};await patch({"game.answers":answers});const sorted=Object.values(answers).sort((a,b)=>a-b);if(sorted[0]===ms)await addScore(uid,15)}
+function battleHTML(g){const q=g.task;if(!q)return '<p>主持人準備題目中…</p>';const selected=g.answers?.[uid];return `<div class="center"><div class="big">🎅 聖誕大亂鬥</div><p class="muted">答啱有 20 分，唔好估錯呀！</p><h2>${esc(q.q)}</h2></div>${q.a.map((a,i)=>`<button class="answer ${selected===i?"selected":""}" ${selected!=null?"disabled":""} onclick="answerQuiz(${i})">${["A","B","C","D"][i]}. ${esc(a)}</button>`).join("")}${selected!=null?'<p class="success center">已提交答案，等結果！</p>':""}${isHost?'<button class="secondary" onclick="revealQuiz()">公布答案</button>':''}`}
+async function answerQuiz(i){if(roomData.game.answers?.[uid]!=null)return;const a={...(roomData.game.answers||{}),[uid]:i};await patch({"game.answers":a})}
+async function revealQuiz(){const g=roomData.game;const q=g.task;const answers=g.answers||{};for(const [id,a] of Object.entries(answers)){if(a===q.c)await addScore(id,20)}await patch({"game.revealed":true});alert("正確答案："+q.a[q.c])}
+async function addScore(id,n){if(localMode){roomData.players[id].score=(roomData.players[id].score||0)+n;renderGame();return}await db.runTransaction(async tx=>{const ref=db.collection("rooms").doc(roomId),s=await tx.get(ref);if(!s.exists)return;const d=s.data(),score=(d.players?.[id]?.score||0)+n;tx.update(ref,{["players."+id+".score"]:score})})}
+async function nextGame(){const order=["wheel","mission","reaction","battle"];const current=roomData.game.type;const idx=order.indexOf(current);await startGame(order[(idx+1)%order.length])}
+async function finishGame(){await patch({"game.status":"finished"});$("gameContent").innerHTML='<div class="center"><div class="big">🏆 PARTY OVER!</div><h2>恭喜各位生還者！</h2></div>'}
+function leaveRoom(){if(unsub)unsub();if(missionUnsub)missionUnsub();privateMission=null;roomId=null;roomData=null;isHost=false;show("home")}
+init();
+</script>
+</body></html>
